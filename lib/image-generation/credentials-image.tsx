@@ -2,10 +2,16 @@ import "server-only";
 
 import { ImageResponse } from "next/og";
 
-const WIDTH = 1160;
-const PADDING = 40;
-const IMAGE_ROW_GAP = 20;
-const IMAGE_BOX_HEIGHT = 400;
+// Render at 2x so text and embedded screenshots stay crisp when the
+// downloaded PNG is viewed at full size or zoomed in.
+const SCALE = 2;
+const s = (px: number) => Math.round(px * SCALE);
+
+const WIDTH = s(1160);
+const PADDING = s(40);
+const IMAGE_ROW_GAP = s(20);
+const IMAGE_BOX_HEIGHT = s(400);
+const BORDER = `${s(1)}px solid #3f1518`;
 const RED = "#dc2626";
 
 // Bypass ImageKit's account-level auto-optimization (it can silently
@@ -30,16 +36,16 @@ function Row({
         display: "flex",
         flexDirection: "column",
         width,
-        padding: "18px 24px",
+        padding: `${s(18)}px ${s(24)}px`,
         backgroundColor: "#18181b",
-        borderRadius: 12,
-        border: "1px solid #3f1518",
+        borderRadius: s(12),
+        border: BORDER,
       }}
     >
       <div
         style={{
           display: "flex",
-          fontSize: 13,
+          fontSize: s(13),
           fontWeight: 700,
           letterSpacing: 1,
           color: RED,
@@ -51,9 +57,9 @@ function Row({
       <div
         style={{
           display: "flex",
-          fontSize: 24,
+          fontSize: s(24),
           color: "#fafafa",
-          marginTop: 6,
+          marginTop: s(6),
           fontFamily: "monospace",
           wordBreak: "break-all",
         }}
@@ -79,13 +85,13 @@ function ImageBox({
         display: "flex",
         flexDirection: "column",
         width,
-        gap: 10,
+        gap: s(10),
       }}
     >
       <div
         style={{
           display: "flex",
-          fontSize: 13,
+          fontSize: s(13),
           fontWeight: 700,
           letterSpacing: 1,
           color: RED,
@@ -102,8 +108,8 @@ function ImageBox({
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#000000",
-          borderRadius: 12,
-          border: "1px solid #3f1518",
+          borderRadius: s(12),
+          border: BORDER,
           overflow: "hidden",
         }}
       >
@@ -111,8 +117,8 @@ function ImageBox({
         <img
           src={fullQuality(src)}
           alt={label}
-          width={width - 2}
-          height={IMAGE_BOX_HEIGHT - 2}
+          width={width - s(2)}
+          height={IMAGE_BOX_HEIGHT - s(2)}
           style={{ objectFit: "contain" }}
         />
       </div>
@@ -153,7 +159,7 @@ export async function renderCredentialsImage(params: {
   const imageBoxWidth =
     (availableWidth - IMAGE_ROW_GAP * (images.length - 1)) / images.length;
 
-  const height = 830 + (description ? 160 : 0);
+  const height = s(830) + (description ? s(160) : 0);
 
   const response = new ImageResponse(
     (
@@ -165,14 +171,14 @@ export async function renderCredentialsImage(params: {
           height: "100%",
           backgroundColor: "#000000",
           padding: PADDING,
-          gap: 20,
+          gap: s(20),
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              fontSize: 13,
+              fontSize: s(13),
               fontWeight: 700,
               letterSpacing: 1,
               color: RED,
@@ -181,14 +187,14 @@ export async function renderCredentialsImage(params: {
           >
             Full Account Details
           </div>
-          <div style={{ display: "flex", fontSize: 34, color: "#fafafa" }}>
+          <div style={{ display: "flex", fontSize: s(34), color: "#fafafa" }}>
             {characterId}
           </div>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-          <Row label="Email" value={email} width="calc(50% - 8px)" />
-          <Row label="Number" value={number} width="calc(50% - 8px)" />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: s(16) }}>
+          <Row label="Email" value={email} width={`calc(50% - ${s(8)}px)`} />
+          <Row label="Number" value={number} width={`calc(50% - ${s(8)}px)`} />
           <Row label="In-Game Password" value={password} width="100%" />
         </div>
 
@@ -198,16 +204,16 @@ export async function renderCredentialsImage(params: {
               display: "flex",
               flexDirection: "column",
               width: "100%",
-              padding: "18px 24px",
+              padding: `${s(18)}px ${s(24)}px`,
               backgroundColor: "#18181b",
-              borderRadius: 12,
-              border: "1px solid #3f1518",
+              borderRadius: s(12),
+              border: BORDER,
             }}
           >
             <div
               style={{
                 display: "flex",
-                fontSize: 13,
+                fontSize: s(13),
                 fontWeight: 700,
                 letterSpacing: 1,
                 color: RED,
@@ -219,9 +225,9 @@ export async function renderCredentialsImage(params: {
             <div
               style={{
                 display: "flex",
-                fontSize: 18,
+                fontSize: s(18),
                 color: "#e4e4e7",
-                marginTop: 8,
+                marginTop: s(8),
                 lineHeight: 1.4,
                 whiteSpace: "pre-wrap",
               }}
@@ -236,7 +242,7 @@ export async function renderCredentialsImage(params: {
             display: "flex",
             justifyContent: "center",
             gap: IMAGE_ROW_GAP,
-            marginTop: 8,
+            marginTop: s(8),
           }}
         >
           {images.map((image) => (
