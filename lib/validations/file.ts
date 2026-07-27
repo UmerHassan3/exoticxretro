@@ -1,11 +1,11 @@
 import { ActionError } from "@/lib/errors";
 
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 function checkConstraints(file: File, label: string) {
   if (file.size > MAX_IMAGE_BYTES) {
-    throw new ActionError(`${label} must be smaller than 5MB.`);
+    throw new ActionError(`${label} must be smaller than 20MB.`);
   }
   if (!ALLOWED_TYPES.includes(file.type)) {
     throw new ActionError(`${label} must be a PNG, JPEG, or WEBP image.`);
