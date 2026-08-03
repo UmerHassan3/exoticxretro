@@ -12,6 +12,7 @@ const links = [
   { href: "/new-accounts", label: "New Accounts" },
   { href: "/sold-accounts", label: "Sold Accounts" },
   { href: "/credentials-to-change", label: "Credentials to Change" },
+  { href: "/number-management", label: "Number Management" },
 ];
 
 export function Nav() {

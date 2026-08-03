@@ -15,6 +15,10 @@ export const accountStatusEnum = pgEnum("account_status", [
   "sold",
 ]);
 export const changeTypeEnum = pgEnum("change_type", ["instant", "scheduled"]);
+export const phoneNumberStatusEnum = pgEnum("phone_number_status", [
+  "unlinked",
+  "linked",
+]);
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -83,6 +87,20 @@ export const sales = pgTable("sales", {
   soldAt: timestamp("sold_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const phoneNumbers = pgTable("phone_numbers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  number: text("number").notNull(),
+  accessLink: text("access_link").notNull(),
+  expiryDate: timestamp("expiry_date", { withTimezone: true }),
+  status: phoneNumberStatusEnum("status").notNull().default("unlinked"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const accountsRelations = relations(accounts, ({ one }) => ({
   sale: one(sales, {
     fields: [accounts.id],
@@ -105,3 +123,5 @@ export type User = typeof users.$inferSelect;
 export type NewUserRow = typeof users.$inferInsert;
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type NewPasswordResetTokenRow = typeof passwordResetTokens.$inferInsert;
+export type PhoneNumber = typeof phoneNumbers.$inferSelect;
+export type NewPhoneNumberRow = typeof phoneNumbers.$inferInsert;
