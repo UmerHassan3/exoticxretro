@@ -24,6 +24,11 @@ const DASHBOARD_PATH = "/new-accounts";
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
 
 async function getBaseUrl() {
+  const configured = process.env.APP_URL;
+  if (configured) {
+    return configured.startsWith("http") ? configured : `https://${configured}`;
+  }
+
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? "http";

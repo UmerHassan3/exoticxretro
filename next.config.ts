@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Dev-server-only: without this, Next 16 blocks hydration/HMR for anyone
+  // opening the dev server via an IP instead of "localhost" (127.0.0.1, or
+  // the LAN address the dev server itself prints on start). No effect on
+  // `next build`/`next start`.
+  allowedDevOrigins: ["127.0.0.1", "192.168.100.154"],
   images: {
     remotePatterns: [
       {

@@ -29,6 +29,13 @@
       "when": 1783287070803,
       "tag": "0003_nasty_firebrand",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1785788333030,
+      "tag": "0004_sudden_reaper",
+      "breakpoints": true
     }
   ]
 }
