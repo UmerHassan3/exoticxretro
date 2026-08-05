@@ -27,13 +27,6 @@ export default async function LoginPage({
           priority
           className="size-32 rounded-2xl object-cover"
         />
-        <Image
-          src="/images/dino-bhai-logo.jpeg"
-          alt="By Dino Bhai"
-          width={220}
-          height={147}
-          className="-mt-4 h-auto w-40 object-contain"
-        />
 
         <div className="mt-6 w-full rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-red-900/30 dark:bg-zinc-950">
           <div className="mb-6 flex flex-col gap-1">

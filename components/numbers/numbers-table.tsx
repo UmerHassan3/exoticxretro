@@ -11,6 +11,7 @@ import { DeleteNumberDialog } from "@/components/numbers/delete-number-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { PhoneNumber } from "@/db/schema";
+import { stripCountryCode } from "@/lib/phone-number-search";
 
 function toDateInputValue(date: Date | string | null): string {
   if (!date) return "";
@@ -22,7 +23,7 @@ function toDateInputValue(date: Date | string | null): string {
 function NumberCell({ number }: { number: string }) {
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(number);
+      await navigator.clipboard.writeText(stripCountryCode(number));
       toast.success("Number copied!");
     } catch {
       toast.error("Couldn't copy number.");

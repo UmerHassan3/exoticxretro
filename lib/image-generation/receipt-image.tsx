@@ -9,16 +9,14 @@ import { formatMoney } from "@/lib/utils";
 const RED = "#dc2626";
 const WIDTH = 1040;
 
-let logosPromise: Promise<{ store: string; owner: string }> | null = null;
+let logosPromise: Promise<{ store: string }> | null = null;
 
 function loadLogos() {
   if (!logosPromise) {
-    logosPromise = Promise.all([
-      readFile(path.join(process.cwd(), "public/images/exotic-store-logo.jpeg")),
-      readFile(path.join(process.cwd(), "public/images/dino-bhai-logo.jpeg")),
-    ]).then(([store, owner]) => ({
+    logosPromise = readFile(
+      path.join(process.cwd(), "public/images/exotic-store-logo.jpeg")
+    ).then((store) => ({
       store: `data:image/jpeg;base64,${store.toString("base64")}`,
-      owner: `data:image/jpeg;base64,${owner.toString("base64")}`,
     }));
   }
   return logosPromise;
@@ -164,9 +162,8 @@ export async function renderReceiptImage(params: {
           padding: "40px 48px",
         }}
       >
-        {/* Logos — each wrapped in a tightly-cropped window so the large
-            black padding baked into the source art doesn't force a big gap
-            between the two logos. */}
+        {/* Logo — wrapped in a tightly-cropped window so the large black
+            padding baked into the source art doesn't force a big gap. */}
         <div
           style={{
             display: "flex",
@@ -183,16 +180,6 @@ export async function renderReceiptImage(params: {
               width={320}
               height={320}
               style={{ objectFit: "contain", marginTop: -78 }}
-            />
-          </div>
-          <div style={{ display: "flex", width: 240, height: 76, overflow: "hidden", marginTop: 6 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={logos.owner}
-              alt="By Dino Bhai"
-              width={240}
-              height={160}
-              style={{ objectFit: "contain", marginTop: -40 }}
             />
           </div>
         </div>
@@ -249,11 +236,10 @@ export async function renderReceiptImage(params: {
         <div style={{ display: "flex", flexDirection: "column", marginTop: 24 }}>
           <div style={{ display: "flex", height: 1, background: "#3f1518", marginBottom: 20 }} />
           <div style={{ display: "flex", flexWrap: "nowrap", gap: 10 }}>
-            <ContactItem initial="A" label="Admin" value="Dino Bhai" />
-            <ContactItem initial="W" label="WhatsApp" value="+92 322 3105132" />
-            <ContactItem initial="@" label="WhatsApp User" value="@dinobhai" />
-            <ContactItem initial="E" label="Email" value="dinoxexoticstore@gmail.com" />
-            <ContactItem initial="T" label="Telegram" value="@dinobhaii" />
+            <ContactItem initial="A" label="Admin" value="exoticxretro" />
+            <ContactItem initial="W" label="WhatsApp" value="+92 320 2261535" />
+            <ContactItem initial="E" label="Email" value="exoticxretro@gmail.com" />
+            <ContactItem initial="T" label="Telegram" value="@exoticxretro" />
           </div>
         </div>
       </div>

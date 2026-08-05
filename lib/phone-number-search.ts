@@ -1,20 +1,45 @@
+import { parsePhoneNumberFromString } from "libphonenumber-js/min";
+
 /**
- * Matches "full number" search ("+120518788") as well as the partial
- * "first N digits...last N digits" shorthand ("+1...88").
+ * The stored number always includes its country code (e.g. "+120518788").
+ * Search and copy behavior operate on the number *after* the country code,
+ * so this strips it using real ITU calling-code data — calling codes vary
+ * from 1 to 3 digits, so a fixed-length substring won't work.
  */
-export function matchesNumberQuery(number: string, query: string): boolean {
-  const trimmed = query.trim();
-  if (!trimmed) return true;
+export function stripCountryCode(number: string): string {
+  const trimmed = number.trim();
+  if (!trimmed.startsWith("+")) return trimmed.replace(/\D/g, "");
 
-  const dotsIndex = trimmed.indexOf("...");
-  if (dotsIndex !== -1) {
-    const prefix = trimmed.slice(0, dotsIndex).trim();
-    const suffix = trimmed.slice(dotsIndex + 3).trim();
-    return (
-      (!prefix || number.startsWith(prefix)) &&
-      (!suffix || number.endsWith(suffix))
-    );
-  }
+  const parsed = parsePhoneNumberFromString(trimmed);
+  if (parsed) return parsed.nationalNumber;
 
-  return number.toLowerCase().includes(trimmed.toLowerCase());
+  // Unrecognized calling code: best effort, strip just the "+".
+  return trimmed.slice(1).replace(/\D/g, "");
+}
+
+/** Strips anything that isn't a digit, including a leading "+". */
+export function sanitizeDigitsInput(value: string): string {
+  return value.replace(/\D/g, "");
+}
+
+export function matchesFullNumberQuery(number: string, query: string): boolean {
+  const digits = sanitizeDigitsInput(query);
+  if (!digits) return true;
+  return stripCountryCode(number).includes(digits);
+}
+
+export function matchesPartialNumberQuery(
+  number: string,
+  firstTwo: string,
+  lastTwo: string
+): boolean {
+  const first = sanitizeDigitsInput(firstTwo);
+  const last = sanitizeDigitsInput(lastTwo);
+  if (!first && !last) return true;
+
+  const national = stripCountryCode(number);
+  return (
+    (!first || national.startsWith(first)) &&
+    (!last || national.endsWith(last))
+  );
 }
