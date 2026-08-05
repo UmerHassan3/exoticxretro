@@ -24,8 +24,11 @@ const DASHBOARD_PATH = "/new-accounts";
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
 
 async function getBaseUrl() {
+  // Only trust the configured production domain in production — in dev,
+  // links must point back at whichever host is actually serving the
+  // request (e.g. localhost:3000), or reset emails open a dead page.
   const configured = process.env.APP_URL;
-  if (configured) {
+  if (configured && process.env.NODE_ENV === "production") {
     return configured.startsWith("http") ? configured : `https://${configured}`;
   }
 
